@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>VESPERTINE — The Lamplighter of Hollow Sound</title>
+<meta name="description" content="Gather the drowned lights of Hollow Sound before the Undertow takes them. A nightly ritual in five acts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="sea"></canvas>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="hud-label" id="hud-night">NIGHT I</div>
+    <div class="hud-wisps"><span id="hud-count">0</span><span class="hud-quota"> / <span id="hud-quota">15</span></span></div>
+    <div class="hud-sub" id="hud-combo"></div>
+  </div>
+  <div class="hud-center">
+    <div id="dawn-track"><div id="dawn-fill"></div></div>
+    <div class="hud-sub" style="text-align:center">DAWN</div>
+  </div>
+  <div class="hud-right">
+    <div id="hearts"></div>
+    <div id="flare-track"><div id="flare-fill"></div></div>
+    <div class="hud-sub" style="text-align:right">FLARE — CLICK / SPACE</div>
+  </div>
+</div>
+
+<!-- ======================= TITLE ======================= -->
+<div id="screen-title" class="screen">
+  <div class="title-inner">
+    <div class="title-eyebrow">a nightly ritual in five acts</div>
+    <h1 class="title-word">VESPERTINE</h1>
+    <div class="title-rule"></div>
+    <p class="title-tag">The tide takes the lights of Hollow Sound.<br>You are the one who rows out to argue.</p>
+    <div class="menu">
+      <button class="btn btn-primary" id="btn-nights">BEGIN THE NIGHTS</button>
+      <button class="btn" id="btn-daily">TONIGHT'S TIDE <span class="btn-note" id="daily-note"></span></button>
+      <button class="btn" id="btn-gallery">THE KEEPER'S WALL</button>
+      <button class="btn btn-small" id="btn-sound">SOUND: ON</button>
+    </div>
+    <div class="title-foot">move with the pointer · flare with click or space<br><span class="dim">progress is kept in this browser's lantern-room</span></div>
+  </div>
+</div>
+
+<!-- ======================= NIGHT INTRO ======================= -->
+<div id="screen-intro" class="screen hidden">
+  <div class="intro-inner">
+    <div class="intro-night" id="intro-night">NIGHT I</div>
+    <div class="intro-name" id="intro-name">The Shallow Drift</div>
+    <div class="title-rule"></div>
+    <p class="intro-text" id="intro-text"></p>
+    <p class="intro-brief" id="intro-brief"></p>
+    <button class="btn btn-primary" id="btn-row">ROW OUT</button>
+    <button class="btn btn-small" id="btn-intro-back">back to shore</button>
+  </div>
+</div>
+
+<!-- ======================= RESULT ======================= -->
+<div id="screen-result" class="screen hidden">
+  <div class="intro-inner">
+    <div class="intro-night" id="result-head">THE BEACON IS LIT</div>
+    <div class="intro-name" id="result-name"></div>
+    <div class="title-rule"></div>
+    <p class="intro-text" id="result-text"></p>
+    <div id="result-stats" class="result-stats"></div>
+    <div id="result-wallpaper" class="hidden">
+      <div class="unlock-label">— a postcard from Hollow Sound, unlocked —</div>
+      <a id="unlock-link" class="unlock-card" download>
+        <img id="unlock-img" alt="unlocked wallpaper">
+        <div class="unlock-cap" id="unlock-cap"></div>
+      </a>
+      <div class="hud-sub" style="text-align:center;margin-top:.5rem">click the postcard to download the wallpaper</div>
+    </div>
+    <div class="menu-row">
+      <button class="btn btn-primary" id="btn-next">CONTINUE</button>
+      <button class="btn" id="btn-retry">ROW OUT AGAIN</button>
+      <button class="btn btn-small" id="btn-result-home">back to shore</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= GALLERY ======================= -->
+<div id="screen-gallery" class="screen hidden">
+  <div class="gallery-inner">
+    <div class="intro-night">THE KEEPER'S WALL</div>
+    <p class="intro-text" style="max-width:46rem">Every night survived leaves a postcard pinned above the lamp-oil shelf.<br>Beat a night to unlock its wallpaper. Click an unlocked card to download it.</p>
+    <div id="gallery-grid" class="gallery-grid"></div>
+    <button class="btn btn-small" id="btn-gallery-back" style="margin-top:1.5rem">back to shore</button>
+  </div>
+</div>
+
+<!-- ======================= DAILY INTRO ======================= -->
+<div id="screen-daily" class="screen hidden">
+  <div class="intro-inner">
+    <div class="intro-night" id="daily-head">TONIGHT'S TIDE</div>
+    <div class="intro-name" id="daily-tide-no">Tide No. —</div>
+    <div class="title-rule"></div>
+    <p class="intro-text">Once a night, the sea deals the same hand to every keeper on the coast.<br>Ninety seconds. No quota. No mercy. Gather what you can.</p>
+    <div id="daily-stats" class="result-stats"></div>
+    <button class="btn btn-primary" id="btn-daily-go">ROW OUT</button>
+    <button class="btn btn-small" id="btn-daily-back">back to shore</button>
+  </div>
+</div>
+
+<div id="vignette"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
